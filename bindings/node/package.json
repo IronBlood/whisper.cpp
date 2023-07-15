@@ -1,0 +1,35 @@
+{
+	"name": "whisper.cpp-node",
+	"version": "0.1.0",
+	"description": "Whisper speech recognition, Node.js version",
+	"main": "dist/index.js",
+	"scripts": {
+		"clean": "rm -rf dist/",
+		"build": "npm run clean && tsc",
+		"test": "npx jest --coverage"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/ggerganov/whisper.cpp.git"
+	},
+	"keywords": [
+		"openai",
+		"whisper",
+		"speech-to-text",
+		"speech-recognition",
+		"transformer"
+	],
+	"author": "Yang Shen",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/ggerganov/whisper.cpp/issues"
+	},
+	"homepage": "https://github.com/ggerganov/whisper.cpp#readme",
+	"private": true,
+	"devDependencies": {
+		"@types/jest": "^29.5.3",
+		"jest": "^29.6.1",
+		"node-gyp": "^9.4.0",
+		"typescript": "^5.1.6"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"testEnvironment": "node",
+	"roots": [ "tests" ],
+	"testMatch": [ "**/*.test.js" ],
+	"transform": {
+	}
+}
+
