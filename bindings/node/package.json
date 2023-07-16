@@ -4,6 +4,8 @@
 	"description": "Whisper speech recognition, Node.js version",
 	"main": "dist/index.js",
 	"scripts": {
+		"addon:config": "node-gyp configure",
+		"addon:build": "node-gyp build",
 		"clean": "rm -rf dist/",
 		"build": "npm run clean && tsc",
 		"test": "npx jest --coverage"
