@@ -4,6 +4,8 @@ include_directories("${NODE_HOME}/include/node" ../..)
 add_library(whisper-node
 	SHARED
 	addon/addon.h
+	addon/error.h
+	addon/error.c
 	addon/utils.c
 	addon/init.c
 )

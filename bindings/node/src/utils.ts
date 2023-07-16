@@ -9,3 +9,10 @@ export function whisper_lang_id(lang: string): number {
 	return addon.whisper_lang_id(lang);
 }
 
+export function whisper_lang_str(id: number): string | null {
+	if (!Number.isInteger(id)) {
+		return null;
+	}
+	return addon.whisper_lang_str(id);
+}
+

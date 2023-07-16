@@ -23,6 +23,7 @@ static void init_internal(napi_env env, napi_value exports, fn_ptr fn, const cha
 
 napi_value init(napi_env env, napi_value exports) {
 	init_internal(env, exports, whisper_lang_id_node, "whisper_lang_id");
+	init_internal(env, exports, whisper_lang_str_node, "whisper_lang_str");
 	return exports;
 }
 

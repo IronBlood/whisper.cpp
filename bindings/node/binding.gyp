@@ -5,6 +5,7 @@
 			"sources": [
 				"addon/init.c",
 				"addon/utils.c",
+				"addon/error.c",
 				"addon/main.c"
 			],
 			"include_dirs": [
