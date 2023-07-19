@@ -8,6 +8,7 @@
 				"addon/error.c",
 				"addon/main.c",
 				"addon/whisper.c",
+				"addon/whisper_full_params.c",
 			],
 			"include_dirs": [
 				"../..",

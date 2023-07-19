@@ -21,6 +21,7 @@ extern const char* ERROR_NAPI_UNWRAP;
 extern const char* ERROR_NAPI_WRAP;
 
 extern const char* ERROR_WHISPER_INIT_CONTEXT;
+extern const char* ERROR_WHISPER_INIT_PARAMS;
 
 #endif
 

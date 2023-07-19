@@ -9,5 +9,6 @@ add_library(whisper-node
 	addon/utils.c
 	addon/init.c
 	addon/whisper.c
+	addon/whisper_full_params.c
 )
 
