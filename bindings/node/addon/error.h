@@ -13,8 +13,11 @@ extern const char* ERROR_NAPI_RETURN_INT;
 extern const char* ERROR_NAPI_RETURN_OBJECT;
 extern const char* ERROR_NAPI_RETURN_STRING;
 
+extern const char* ERROR_NAPI_TYPE_TAG_MISMATCH;
+extern const char* ERROR_NAPI_TYPE_TAG_CHK;
 extern const char* ERROR_NAPI_TYPE_TAG_OBJ;
 
+extern const char* ERROR_NAPI_UNWRAP;
 extern const char* ERROR_NAPI_WRAP;
 
 extern const char* ERROR_WHISPER_INIT_CONTEXT;

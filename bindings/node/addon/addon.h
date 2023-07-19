@@ -14,6 +14,8 @@ WHISPER_NODE_API_WRAPPER(whisper_init_from_file);
 WHISPER_NODE_API_WRAPPER(whisper_lang_id);
 WHISPER_NODE_API_WRAPPER(whisper_lang_str);
 
+WHISPER_NODE_API_WRAPPER(whisper_full_n_segments);
+
 #undef WHISPER_NODE_API_WRAPPER
 
 #endif

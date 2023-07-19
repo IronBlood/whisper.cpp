@@ -91,3 +91,34 @@ napi_value whisper_init_from_file_node(napi_env env, napi_callback_info info) {
 	return obj;
 }
 
+napi_value whisper_full_n_segments_node(napi_env env, napi_callback_info info) {
+	size_t argc = 1;
+	napi_value argv[1];
+	bool is_ctx_wrapper;
+	struct whisper_context_node_wrapper* ctx_wrapper;
+
+	if (napi_ok != napi_get_cb_info(env, info, &argc, argv, NULL, NULL)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARSE_ARGS);
+	}
+
+	if (napi_ok != napi_check_object_type_tag(env, argv[0], &whisper_context_handle_type_tag, &is_ctx_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_CHK);
+	}
+
+	if (!is_ctx_wrapper) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_MISMATCH);
+	}
+
+	if (napi_ok != napi_unwrap(env, argv[0], (void**) &ctx_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_UNWRAP);
+	}
+
+	int count = whisper_full_n_segments(ctx_wrapper->ctx);
+	napi_value n_count;
+	if (napi_ok != napi_create_int32(env, count, &n_count)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_RETURN_INT);
+	}
+
+	return n_count;
+}
+

@@ -14,3 +14,5 @@ export function whisper_init_from_file(path_model: string): WhisperContextWrappe
 	return ctx;
 }
 
+export const whisper_full_n_segments = addon.whisper_full_n_segments;
+
