@@ -122,3 +122,43 @@ napi_value whisper_full_n_segments_node(napi_env env, napi_callback_info info) {
 	return n_count;
 }
 
+napi_value whisper_full_get_segment_text_node(napi_env env, napi_callback_info info) {
+	size_t argc = 2;
+	napi_value argv[2];
+	bool is_ctx_wrapper;
+	int idx;
+	struct whisper_context_node_wrapper* ctx_wrapper;
+
+	if (napi_ok != napi_get_cb_info(env, info, &argc, argv, NULL, NULL) || argc != 2) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARSE_ARGS);
+	}
+
+	if (napi_ok != napi_check_object_type_tag(env, argv[0], &whisper_context_handle_type_tag, &is_ctx_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_CHK);
+	}
+
+	if (!is_ctx_wrapper) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_MISMATCH);
+	}
+
+	if (napi_ok != napi_unwrap(env, argv[0], (void**) &ctx_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_UNWRAP);
+	}
+
+	if (napi_ok != napi_get_value_int32(env, argv[0], &idx)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARAM_INT);
+	}
+
+	const char* text = whisper_full_get_segment_text(ctx_wrapper->ctx, idx);
+
+	napi_value n_text;
+	napi_status status = (text == NULL)
+		? napi_get_null(env, &n_text)
+		: napi_create_string_utf8(env, text, NAPI_AUTO_LENGTH, &n_text);
+	if (status != napi_ok) {
+		napi_throw_error(env, NULL, ERROR_NAPI_RETURN_STRING);
+	}
+
+	return n_text;
+}
+
