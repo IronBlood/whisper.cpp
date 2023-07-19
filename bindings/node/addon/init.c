@@ -19,10 +19,13 @@ static void init_internal(napi_env env, napi_value exports, napi_callback fn, co
 	}
 }
 
+#define INIT_INTERNAL(env, exports, fn_name) \
+	init_internal(env, exports, fn_name ## _node, #fn_name);
+
 napi_value init(napi_env env, napi_value exports) {
-	init_internal(env, exports, whisper_init_from_file_node, "whisper_init_from_file");
-	init_internal(env, exports, whisper_lang_id_node, "whisper_lang_id");
-	init_internal(env, exports, whisper_lang_str_node, "whisper_lang_str");
+	INIT_INTERNAL(env, exports, whisper_init_from_file);
+	INIT_INTERNAL(env, exports, whisper_lang_id);
+	INIT_INTERNAL(env, exports, whisper_lang_str);
 	return exports;
 }
 

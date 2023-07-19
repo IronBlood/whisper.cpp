@@ -4,12 +4,17 @@
 
 #include <node_api.h>
 
+#define WHISPER_NODE_API_WRAPPER(x) \
+	napi_value x ## _node (napi_env env, napi_callback_info info)
+
 napi_value init(napi_env env, napi_value exports);
 
-WHISPER_NODE_API napi_value whisper_init_from_file_node(napi_env env, napi_callback_info info);
+WHISPER_NODE_API_WRAPPER(whisper_init_from_file);
 
-WHISPER_NODE_API napi_value whisper_lang_id_node(napi_env env, napi_callback_info info);
-WHISPER_NODE_API napi_value whisper_lang_str_node(napi_env env, napi_callback_info info);
+WHISPER_NODE_API_WRAPPER(whisper_lang_id);
+WHISPER_NODE_API_WRAPPER(whisper_lang_str);
+
+#undef WHISPER_NODE_API_WRAPPER
 
 #endif
 
