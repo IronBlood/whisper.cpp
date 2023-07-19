@@ -1,9 +1,7 @@
 #include <stdio.h>
 #include "addon.h"
 
-typedef napi_value (*fn_ptr)(napi_env, napi_callback_info);
-
-static void init_internal(napi_env env, napi_value exports, fn_ptr fn, const char *fn_name) {
+static void init_internal(napi_env env, napi_value exports, napi_callback fn, const char *fn_name) {
 	napi_status status;
 	napi_value node_fn;
 	char buf[64];
