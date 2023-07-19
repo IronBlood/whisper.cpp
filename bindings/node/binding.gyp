@@ -6,7 +6,8 @@
 				"addon/init.c",
 				"addon/utils.c",
 				"addon/error.c",
-				"addon/main.c"
+				"addon/main.c",
+				"addon/whisper.c",
 			],
 			"include_dirs": [
 				"../..",

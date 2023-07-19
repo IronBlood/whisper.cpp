@@ -8,5 +8,6 @@ add_library(whisper-node
 	addon/error.c
 	addon/utils.c
 	addon/init.c
+	addon/whisper.c
 )
 

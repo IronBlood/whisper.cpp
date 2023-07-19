@@ -1,6 +1,6 @@
 import addon from "./bindings";
 
-const is_string: (x: any) => boolean = x => typeof x === "string" || x instanceof String;
+export const is_string: (x: any) => boolean = x => typeof x === "string" || x instanceof String;
 
 export function whisper_lang_id(lang: string): number {
 	if (!is_string(lang)) {
