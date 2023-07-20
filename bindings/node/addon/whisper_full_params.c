@@ -22,6 +22,22 @@ void whisper_full_params_destructor(napi_env env, void* finalize_data, void* fin
 	free(params_wrapper);
 }
 
+static napi_value params_strategy_getter(napi_env env, napi_callback_info info) {
+	size_t argc = 0;
+	struct whisper_full_params* params = NULL;
+
+	if (napi_ok != napi_get_cb_info(env, info, &argc, NULL, NULL, (void **) &params) || argc != 0 || params == NULL) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARSE_ARGS);
+	}
+
+	napi_value strategy;
+	if (napi_ok != napi_create_int32(env, params->strategy, &strategy)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_RETURN_INT);
+	}
+
+	return strategy;
+}
+
 napi_value whisper_full_default_params_node(napi_env env, napi_callback_info info) {
 	size_t argc = 1;
 	napi_value argv[1];
@@ -68,6 +84,23 @@ napi_value whisper_full_default_params_node(napi_env env, napi_callback_info inf
 
 	if (napi_ok != napi_type_tag_object(env, obj, &whisper_full_params_type_tag)) {
 		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_OBJ);
+	}
+
+	napi_property_descriptor props[] = {
+		{
+			.utf8name   = "strategy",
+			.name       = NULL,
+			.method     = NULL,
+			.getter     = params_strategy_getter,
+			.setter     = NULL, // TODO
+			.value      = NULL,
+			.attributes = napi_default,
+			.data       = params_wrapper->params,
+		},
+	};
+
+	if (napi_ok != napi_define_properties(env, obj, sizeof(props) / sizeof(*props), props)) {
+		napi_throw_error(env, NULL, "" /* TODO */);
 	}
 
 	return obj;
