@@ -145,7 +145,7 @@ napi_value whisper_full_get_segment_text_node(napi_env env, napi_callback_info i
 		napi_throw_error(env, NULL, ERROR_NAPI_UNWRAP);
 	}
 
-	if (napi_ok != napi_get_value_int32(env, argv[0], &idx)) {
+	if (napi_ok != napi_get_value_int32(env, argv[1], &idx)) {
 		napi_throw_error(env, NULL, ERROR_NAPI_PARAM_INT);
 	}
 
