@@ -3,15 +3,11 @@
 #include "whisper.h"
 #include "addon.h"
 #include "error.h"
+#include "whisper_full_params.h"
 
 // uuidgen | sed -r -e 's/-//g' -e 's/(.{16})(.*)/0x\1, 0x\2/'
-static const napi_type_tag whisper_full_params_type_tag = {
+const napi_type_tag whisper_full_params_type_tag = {
 	0x03c22d9d4c8d472f, 0x87b1cb392c00e0f1
-};
-
-struct whisper_full_params_node_wrapper {
-	struct whisper_full_params* params;
-	napi_ref                    wrapper_;
 };
 
 void whisper_full_params_destructor(napi_env env, void* finalize_data, void* finalize_hint) {
