@@ -9,7 +9,7 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"outDir": "dist",
-		"target": "es6"
+		"target": "es2020"
 	},
 	"include": ["./src/**/*.ts"]
 }
