@@ -2,7 +2,7 @@ include(Node)
 include_directories("${NODE_HOME}/include/node" ../..)
 
 add_library(whisper-node
-	SHARED
+	STATIC
 	addon/addon.h
 	addon/error.h
 	addon/error.c
