@@ -17,6 +17,8 @@ WHISPER_NODE_API_WRAPPER(whisper_lang_str);
 // wrap whisper_full_default_params_by_ref in fact
 WHISPER_NODE_API_WRAPPER(whisper_full_default_params);
 
+WHISPER_NODE_API_WRAPPER(whisper_full_parallel);
+
 WHISPER_NODE_API_WRAPPER(whisper_full_n_segments);
 WHISPER_NODE_API_WRAPPER(whisper_full_get_segment_text);
 

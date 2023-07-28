@@ -1,10 +1,15 @@
 #include "error.h"
 
+const char* ERROR_NAPI_ALLOC_ARRAY  = "Unable to allocate buffer for array";
 const char* ERROR_NAPI_ALLOC_STRING = "Unable to allocate buffer for string";
+
+const char* ERROR_NAPI_AB_INFO = "Failed to get info of arraybuffer";
 
 const char* ERROR_NAPI_PARAM_INT = "Failed to get param int";
 const char* ERROR_NAPI_PARAM_STRING = "Failed to get param string";
 const char* ERROR_NAPI_PARAM_STRING_LEN = "Unable to get length of param string";
+const char* ERROR_NAPI_PARAM_TYPEDARRAY = "Not a typed array";
+const char* ERROR_NAPI_PARAM_INT16ARRAY = "Unable to get Int16Array";
 
 const char* ERROR_NAPI_PARSE_ARGS = "Failed to parse arguments";
 
@@ -19,6 +24,7 @@ const char* ERROR_NAPI_TYPE_TAG_OBJ = "Unable to tag type to object";
 const char* ERROR_NAPI_UNWRAP = "Unable to unwrap native data from object";
 const char* ERROR_NAPI_WRAP = "Unable to wrap native data to object";
 
+const char* ERROR_WHISPER_FULL_PARALLEL = "Error occurs when calling whisper_full_parallel";
 const char* ERROR_WHISPER_INIT_CONTEXT = "Failed to initialize whisper context";
 const char* ERROR_WHISPER_INIT_PARAMS = "Failed to initialize whisper full params";
 
