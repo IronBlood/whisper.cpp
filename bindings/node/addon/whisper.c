@@ -163,7 +163,7 @@ napi_value whisper_full_get_segment_text_node(napi_env env, napi_callback_info i
 	return n_text;
 }
 
-napi_value whisper_full_parallel_node(napi_env env, napi_callback_info info) {
+napi_value whisper_full_parallel_i16_node(napi_env env, napi_callback_info info) {
 	size_t argc = 5;
 	napi_value argv[5];
 

@@ -65,7 +65,7 @@ export interface Addon {
 	whisper_lang_id: (lang: string) => number;
 	whisper_lang_str: (id: number) => string | null;
 	whisper_full_default_params: (strategy: whisper_sampling_strategy) => WhisperFullParamsWrapper;
-	whisper_full_parallel: (ctx: WhisperContextWrapper, params: WhisperFullParamsWrapper, samples: Int16Array, n_channels: number, n_processors: number) => undefined;
+	whisper_full_parallel_i16: (ctx: WhisperContextWrapper, params: WhisperFullParamsWrapper, samples: Int16Array, n_channels: number, n_processors: number) => undefined;
 	whisper_full_parallel_f32: (ctx: WhisperContextWrapper, params: WhisperFullParamsWrapper, samples: Float32Array, n_processors: number) => undefined;
 	whisper_full_n_segments: (ctx: WhisperContextWrapper) => number;
 	whisper_full_get_segment_text: (ctx: WhisperContextWrapper, i: number) => string;

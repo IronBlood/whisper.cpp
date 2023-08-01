@@ -16,7 +16,7 @@ it("test whisper with jfk.wav", () => {
 	params.print_progress = false;
 	const ctx = addon.whisper_init_from_file(`${appRoot}/../../models/ggml-base.en.bin`);
 
-	addon.whisper_full_parallel(ctx, params, pcm16, wav.channels, 1);
+	addon.whisper_full_parallel_i16(ctx, params, pcm16, wav.channels, 1);
 
 	const segments = addon.whisper_full_n_segments(ctx);
 	expect(segments).toBe(1);
