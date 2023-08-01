@@ -6,6 +6,9 @@ extern const char* ERROR_NAPI_ALLOC_STRING;
 
 extern const char* ERROR_NAPI_AB_INFO;
 
+extern const char* ERROR_NAPI_DEFINE_PROPERTIES;
+
+extern const char* ERROR_NAPI_PARAM_BOOLEAN;
 extern const char* ERROR_NAPI_PARAM_INT;
 extern const char* ERROR_NAPI_PARAM_STRING;
 extern const char* ERROR_NAPI_PARAM_STRING_LEN;
@@ -14,6 +17,7 @@ extern const char* ERROR_NAPI_PARAM_INT16ARRAY;
 
 extern const char* ERROR_NAPI_PARSE_ARGS;
 
+extern const char* ERROR_NAPI_RETURN_BOOLEAN;
 extern const char* ERROR_NAPI_RETURN_INT;
 extern const char* ERROR_NAPI_RETURN_OBJECT;
 extern const char* ERROR_NAPI_RETURN_STRING;

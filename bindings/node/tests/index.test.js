@@ -13,6 +13,7 @@ it("test whisper with jfk.wav", () => {
 	const pcm16 = wav.read_pcm_frames_s16(wav.totalPCMFrameCount * wav.channels);
 
 	const params = addon.whisper_full_default_params(whisper_sampling_strategy.WHISPER_SAMPLING_GREEDY);
+	params.print_progress = false;
 	const ctx = addon.whisper_init_from_file(`${appRoot}/../../models/ggml-base.en.bin`);
 
 	addon.whisper_full_parallel(ctx, params, pcm16, wav.channels, 1);

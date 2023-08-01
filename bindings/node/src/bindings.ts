@@ -7,7 +7,57 @@ export enum whisper_sampling_strategy {
 }
 
 export interface WhisperFullParamsWrapper {
-	strategy: whisper_sampling_strategy;
+	strategy:                   whisper_sampling_strategy;
+	n_threads:                  number;
+	n_max_text_ctx:             number;
+	offset_ms:                  number;
+	duration_ms:                number;
+
+	translate:                  boolean;
+	no_context:                 boolean;
+	single_segment:             boolean;
+	print_special:              boolean;
+	print_progress:             boolean;
+	print_realtime:             boolean;
+	print_timestamps:           boolean;
+
+	token_timestamps:           boolean;
+	thold_pt:                   number;
+	thold_ptsum:                number;
+	max_len:                    number;
+	split_on_word:              boolean;
+	max_tokens:                 number;
+
+	speed_up:                   boolean;
+	audio_ctx:                  number;
+
+	tdrz_enable:                boolean;
+
+	prompt_n_tokens:            number;
+
+	language:                   string;
+	detect_language:            boolean;
+
+	suppress_blank:             boolean;
+	suppress_non_speech_tokens: boolean;
+
+	temperature:                number;
+	max_initial_ts:             number;
+	length_penalty:             number;
+
+	temperature_inc:            number;
+	entropy_thold:              number;
+	logprob_thold:              number;
+	no_speech_thold:            number;
+
+	greedy: {
+		best_of:                number;
+	};
+
+	beam_search: {
+		beam_size:              number;
+		patience:               number;
+	};
 }
 
 export interface Addon {
