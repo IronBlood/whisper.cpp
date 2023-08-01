@@ -13,6 +13,7 @@ const char* ERROR_NAPI_PARAM_STRING = "Failed to get param string";
 const char* ERROR_NAPI_PARAM_STRING_LEN = "Unable to get length of param string";
 const char* ERROR_NAPI_PARAM_TYPEDARRAY = "Not a typed array";
 const char* ERROR_NAPI_PARAM_INT16ARRAY = "Unable to get Int16Array";
+const char* ERROR_NAPI_PARAM_FLOAT32ARRAY = "Unable to get Float32Array";
 
 const char* ERROR_NAPI_PARSE_ARGS = "Failed to parse arguments";
 

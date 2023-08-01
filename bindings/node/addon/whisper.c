@@ -243,3 +243,67 @@ napi_value whisper_full_parallel_node(napi_env env, napi_callback_info info) {
 	return NULL;
 }
 
+napi_value whisper_full_parallel_f32_node(napi_env env, napi_callback_info info) {
+	size_t argc = 4;
+	napi_value argv[4];
+
+	bool is_ctx_wrapper;
+	bool is_param_wrapper;
+	bool is_typed_array;
+
+	struct whisper_context_node_wrapper* ctx_wrapper;
+	struct whisper_full_params_node_wrapper* params_wrapper;
+
+	if (napi_ok != napi_get_cb_info(env, info, &argc, argv, NULL, NULL)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARSE_ARGS);
+	}
+
+	if (napi_ok != napi_check_object_type_tag(env, argv[0], &whisper_context_handle_type_tag, &is_ctx_wrapper)
+		|| napi_ok != napi_check_object_type_tag(env, argv[1], &whisper_full_params_type_tag, &is_param_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_CHK);
+	}
+
+	if (!is_ctx_wrapper || !is_param_wrapper) {
+		napi_throw_error(env, NULL, ERROR_NAPI_TYPE_TAG_MISMATCH);
+	}
+
+	if (napi_ok != napi_unwrap(env, argv[0], (void**) &ctx_wrapper)
+		|| napi_ok != napi_unwrap(env, argv[1], (void**) &params_wrapper)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_UNWRAP);
+	}
+
+	if (napi_ok != napi_is_typedarray(env, argv[2], &is_typed_array) || !is_typed_array) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARAM_TYPEDARRAY);
+	}
+
+	napi_typedarray_type tarr_type;
+	size_t               tarr_length;
+	napi_value           tarr_arraybuffer;
+	size_t               tarr_byte_offset;
+
+	if (napi_ok != napi_get_typedarray_info(env, argv[2], &tarr_type, &tarr_length, NULL, &tarr_arraybuffer, &tarr_byte_offset) || tarr_type != napi_float32_array) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARAM_FLOAT32ARRAY);
+	}
+
+	void* data;
+	size_t byte_length;
+	if (napi_ok != napi_get_arraybuffer_info(env, tarr_arraybuffer, &data, &byte_length)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_AB_INFO);
+	}
+
+	const float* pcmf32 = (const float*)((uint8_t*) data + tarr_byte_offset);
+
+	int n_processors;
+	if (napi_ok != napi_get_value_int32(env, argv[3], &n_processors)) {
+		napi_throw_error(env, NULL, ERROR_NAPI_PARAM_INT);
+	}
+
+	int ret = whisper_full_parallel(ctx_wrapper->ctx, *params_wrapper->params, pcmf32, tarr_length, n_processors);
+
+	if (ret != 0) {
+		napi_throw_error(env, NULL, ERROR_WHISPER_FULL_PARALLEL);
+	}
+
+	return NULL;
+}
+

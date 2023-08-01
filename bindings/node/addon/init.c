@@ -28,6 +28,7 @@ napi_value init(napi_env env, napi_value exports) {
 	INIT_INTERNAL(env, exports, whisper_lang_str);
 	INIT_INTERNAL(env, exports, whisper_full_default_params);
 	INIT_INTERNAL(env, exports, whisper_full_parallel);
+	INIT_INTERNAL(env, exports, whisper_full_parallel_f32);
 	INIT_INTERNAL(env, exports, whisper_full_n_segments);
 	INIT_INTERNAL(env, exports, whisper_full_get_segment_text);
 	return exports;

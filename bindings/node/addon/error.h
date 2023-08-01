@@ -14,6 +14,7 @@ extern const char* ERROR_NAPI_PARAM_STRING;
 extern const char* ERROR_NAPI_PARAM_STRING_LEN;
 extern const char* ERROR_NAPI_PARAM_TYPEDARRAY;
 extern const char* ERROR_NAPI_PARAM_INT16ARRAY;
+extern const char* ERROR_NAPI_PARAM_FLOAT32ARRAY;
 
 extern const char* ERROR_NAPI_PARSE_ARGS;
 
